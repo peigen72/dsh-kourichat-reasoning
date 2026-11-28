@@ -34,12 +34,17 @@ KouriChat 的 Responses 接口当前只接受 `none / minimal / low / medium / h
 
 滑条作者与仓库：**yuhub233** · <https://github.com/yuhub233/dsh-effort-slider>
 
+## 版本兼容
+
+- **API Key 校验函数的位置**：DSH `0.2.2-rc.4` 起把 `normalizeApiKey` 从 `@deepseek-ai/dsh-llm` 移到了 `@deepseek-ai/dsh-credentials`。插件优先读新位置，读不到再回退到旧位置，因此 `0.2.2-rc.1` ~ `0.2.3-alpha.2` 都能加载。
+- **旧版插件的症状**：新版 DSH 上插件仍会挂载，但点「获取模型列表」会报 `获取模型失败：normalizeApiKey is not a function`。
+
 ## 安装
 
 在 DSH 的插件管理里安装本目录，或：
 
 ```text
-plugin_manager install_bundle target=D:\peigen\workspace1\kourichat-reasoning
+plugin_manager install_bundle target=D:\Plugins\dsh-kourichat-reasoning
 ```
 
 安装后如果模型页没有立即出现卡片，重启一次 DeepSeek Harness（Web 客户端模块图会在启动时重新扫描）。

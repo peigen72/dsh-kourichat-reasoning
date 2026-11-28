@@ -45,12 +45,28 @@ if (dshNodeModules === undefined) {
 const importFromDsh = specifier => import(pathToFileURL(join(dshNodeModules, specifier)).href)
 
 const { default: z } = await importFromDsh('@deepseek-ai/schemastery/lib/index.mjs')
-const { LlmError, normalizeApiKey } = await importFromDsh('@deepseek-ai/dsh-llm/lib/index.js')
-const { credentialRef } = await importFromDsh('@deepseek-ai/dsh-credentials/lib/index.js')
+const llmExports = await importFromDsh('@deepseek-ai/dsh-llm/lib/index.js')
+const credentialExports = await importFromDsh('@deepseek-ai/dsh-credentials/lib/index.js')
 const { PiAiAdapter } = await importFromDsh('@deepseek-ai/dsh-llm-pi-ai/lib/index.js')
 const { createProvider } = await importFromDsh('@earendil-works/pi-ai/dist/index.js')
 const { openAIResponsesApi } = await importFromDsh('@earendil-works/pi-ai/dist/api/openai-responses.lazy.js')
 const { openAICompletionsApi } = await importFromDsh('@earendil-works/pi-ai/dist/api/openai-completions.lazy.js')
+
+const { LlmError } = llmExports
+const { credentialRef } = credentialExports
+
+/**
+ * The one API-key shape every consumer shares: trimmed, non-empty, printable
+ * ASCII only.
+ *
+ * DSH 0.2.2-rc.4 moved this check out of `@deepseek-ai/dsh-llm` into
+ * `@deepseek-ai/dsh-credentials`; the old export is kept as a fallback so the
+ * same file still loads on 0.2.2-rc.1..rc.3.
+ */
+const normalizeApiKey = credentialExports.normalizeApiKey ?? llmExports.normalizeApiKey
+if (typeof normalizeApiKey !== 'function') {
+  throw new Error('kourichat: neither @deepseek-ai/dsh-credentials nor @deepseek-ai/dsh-llm exports normalizeApiKey')
+}
 
 const PROVIDER = 'kourichat'
 const PRIMARY_BASE_URL = 'https://api.kourichat.com/v1'

@@ -34,6 +34,11 @@ If `dsh-effort-slider` is not installed, neither layer performs any DOM operatio
 
 Slider author and repository: **yuhub233** · <https://github.com/yuhub233/dsh-effort-slider>
 
+## Version compatibility
+
+- **Where the API-key check lives**: DSH `0.2.2-rc.4` moved `normalizeApiKey` from `@deepseek-ai/dsh-llm` to `@deepseek-ai/dsh-credentials`. The plugin reads the new location first and falls back to the old one, so it loads on `0.2.2-rc.1` through `0.2.3-alpha.2`.
+- **Symptom of the old build**: on a newer DSH the plugin still mounts, but **Fetch models** fails with `Failed to fetch models: normalizeApiKey is not a function` (`获取模型失败：normalizeApiKey is not a function`).
+
 ## Installation
 
 Requires DSH `0.2.2-rc.1` or a version with similar interfaces. The plugin reuses the public interfaces of `@deepseek-ai/dsh-llm-pi-ai` and `@earendil-works/pi-ai`; no `npm install` and no build step are needed.

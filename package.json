@@ -1,9 +1,18 @@
 {
   "name": "@local/dsh-kourichat",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
   "description": "KouriChat relay provider with native DeepSeek-style reasoning levels in the DSH model menu",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "kourichat",
+    "reasoning-effort",
+    "openai-responses"
+  ],
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

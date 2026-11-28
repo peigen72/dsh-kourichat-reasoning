@@ -1,0 +1,17 @@
+node_modules/
+pnpm-lock.yaml
+package-lock.json
+
+# 调试与临时产物
+*.log
+*.zip
+*.tar.gz
+*.bak
+*.backup
+*.kourichat-backup
+.codex-tmp/
+
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
